@@ -30,4 +30,4 @@ dotnet publish src/HospitalScheduler/HospitalScheduler.csproj -c Release -r win-
 
 ## Dokumentace
 
-Kompletní technická a uživatelská dokumentace (architektura, vícevláknová synchronizace, konfigurace, chybové stavy, výsledky testů a benchmarky) je k dispozici v souboru [doc/DOKUMENTACE.pdf](doc/DOKUMENTACE.pdf).
+Kompletní technická a uživatelská dokumentace je k dispozici v souboru [doc/DOKUMENTACE.pdf](doc/DOKUMENTACE.pdf).
