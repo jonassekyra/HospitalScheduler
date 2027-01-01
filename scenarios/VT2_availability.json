@@ -1,0 +1,134 @@
+{
+  "name": "VT2 - Individual Availability",
+  "totalDays": 7,
+  "startDayOfWeek": 1,
+  "global": {
+    "maxShiftsPerDay": 1,
+    "noDayAfterNight": true,
+    "noConsecutiveNights": false,
+    "maxConsecutiveWorkDays": null
+  },
+  "defaultDayShift": {
+    "requiredDoctors": 1,
+    "requiredQualifications": {}
+  },
+  "defaultNightShift": {
+    "requiredDoctors": 1,
+    "requiredQualifications": {}
+  },
+  "weekendDayShift": null,
+  "weekendNightShift": null,
+  "shiftOverrides": [],
+  "doctors": [
+    {
+      "name": "Adam",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": false,
+      "unavailableDaysOfWeek": [
+        1,
+        3
+      ],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    },
+    {
+      "name": "Barbora",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": false,
+      "unavailableDaysOfWeek": [
+        6,
+        7
+      ],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    },
+    {
+      "name": "Cyril",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": true,
+      "unavailableDaysOfWeek": [],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    },
+    {
+      "name": "David",
+      "qualifications": [],
+      "minTotalShifts": 2,
+      "maxTotalShifts": null,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": false,
+      "unavailableDaysOfWeek": [],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    },
+    {
+      "name": "Eva",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": 3,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": false,
+      "unavailableDaysOfWeek": [],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    }
+  ],
+  "pairRules": [],
+  "solver": {
+    "mode": "Unlimited",
+    "limitCount": 10,
+    "timeoutSeconds": 30,
+    "workerCount": 8,
+    "splitDepth": 4,
+    "maxStoredSolutions": 200
+  }
+}

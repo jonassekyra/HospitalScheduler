@@ -1,0 +1,151 @@
+﻿<!-- Author: Jonáš Sekyra | School Project: Hospital Shift Scheduler (SPŠE Ječná) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Shift Scheduler</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>Hospital Shift Scheduler</h1>
+            <span id="stateBadge" class="badge">Idle</span>
+        </div>
+        <div class="toolbar">
+            <button class="btn-ok" onclick="startSolver()">Start</button>
+            <button class="btn-warn" id="btnPause" onclick="apiPost('/api/pause')" disabled>Pause</button>
+            <button class="btn-primary" id="btnResume" onclick="apiPost('/api/resume')" disabled>Resume</button>
+            <button onclick="restartSolver()">Restart</button>
+            <button onclick="apiPost('/api/stop')">Stop</button>
+            <button class="btn-err" onclick="quitApp()">Quit</button>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button id="tabBtn-setup" class="active" onclick="openTab('setup')">1. Setup</button>
+        <button id="tabBtn-monitor" onclick="openTab('monitor')">2. Live Monitor</button>
+        <button id="tabBtn-results" onclick="openTab('results')">3. Schedules &amp; Logs (<span id="tabSolCount">0</span>)</button>
+    </nav>
+
+    <main class="container">
+        <div id="preflightBox"></div>
+
+        <!-- TAB 1: SETUP -->
+        <section id="tab-setup" class="tab-panel active">
+            <div class="card">
+                <div class="row-between">
+                    <h2>Scenario &amp; Solver Settings</h2>
+                    <div class="toolbar">
+                        <select id="scenarioSelect" onchange="loadScenario()"><option value="">-- Select Scenario --</option></select>
+                        <button onclick="loadScenario()">Load</button>
+                        <button onclick="saveScenario()">Save</button>
+                        <button class="btn-primary" onclick="runPreflight()">Preflight Check</button>
+                    </div>
+                </div>
+
+                <div class="grid4">
+                    <label>
+                        Mode
+                        <select id="sMode" onchange="applyQuickSettings()">
+                            <option value="Unlimited">Unlimited (All)</option>
+                            <option value="Limit">Limit N</option>
+                            <option value="Timeout">Timeout (sec)</option>
+                        </select>
+                    </label>
+                    <label>
+                        Limit N
+                        <input id="sLimit" type="number" min="1" onchange="applyQuickSettings()" />
+                    </label>
+                    <label>
+                        Timeout (sec)
+                        <input id="sTimeout" type="number" min="1" onchange="applyQuickSettings()" />
+                    </label>
+                    <label>
+                        Worker Threads
+                        <input id="sWorkers" type="number" min="1" max="64" onchange="applyQuickSettings()" />
+                    </label>
+                </div>
+
+                <div class="row-between" style="margin-top: 12px;">
+                    <strong>Hospital Configuration (JSON)</strong>
+                    <div class="toolbar">
+                        <button type="button" onclick="addDoctorSnippet()">+ Doctor</button>
+                        <button type="button" onclick="addUnavailableWindowSnippet()">+ Sick / Vacation</button>
+                        <button type="button" onclick="addPairRuleSnippet()">+ Pair Rule</button>
+                        <button type="button" onclick="addShiftOverrideSnippet()">+ Shift Override</button>
+                        <button type="button" onclick="formatJsonEditor()">Format JSON</button>
+                        <button type="button" class="btn-ok" onclick="startSolver()">Apply &amp; Restart</button>
+                    </div>
+                </div>
+
+                <details class="cheatsheet">
+                    <summary>JSON Quick Reference (Days, Enums &amp; Rules)</summary>
+                    <div class="cheatsheet-grid">
+                        <div><strong>Days of week:</strong> <code>1</code>=Po, <code>2</code>=Út, <code>3</code>=St, <code>4</code>=Čt, <code>5</code>=Pá, <code>6</code>=So, <code>7</code>=Ne</div>
+                        <div><strong>ShiftType:</strong> <code>"Day"</code> | <code>"Night"</code> (nebo <code>null</code> = celý den)</div>
+                        <div><strong>PairRuleType:</strong> <code>"CannotWorkTogether"</code> | <code>"MustWorkWithAnyOf"</code></div>
+                        <div><strong>onlyOnWeekdays:</strong> <code>null</code> (vždy) | <code>true</code> (Po–Pá) | <code>false</code> (So–Ne)</div>
+                    </div>
+                </details>
+
+                <textarea id="jsonText" spellcheck="false"></textarea>
+            </div>
+        </section>
+
+        <!-- TAB 2: LIVE MONITOR -->
+        <section id="tab-monitor" class="tab-panel">
+            <div class="card">
+                <h2>Calculation Progress</h2>
+                <div class="grid4">
+                    <div class="stat"><span>Solutions Found</span><strong id="stSolutions">0</strong></div>
+                    <div class="stat"><span>Explored Nodes</span><strong id="stNodes">0</strong></div>
+                    <div class="stat"><span>Elapsed Time</span><strong id="stTime">0.00 s</strong></div>
+                    <div class="stat"><span>Completed Tasks</span><strong id="stTasks">0 / 0</strong></div>
+                </div>
+                <p id="stReason" class="muted">Waiting for user command.</p>
+
+                <h3>Worker Threads</h3>
+                <table>
+                    <thead><tr><th>Worker</th><th>State</th><th>Current Task</th><th>Explored Nodes</th><th>Solutions</th></tr></thead>
+                    <tbody id="workersBody"><tr><td colspan="5" class="muted">No active workers.</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="row-between">
+                    <h2>Bottleneck Heatmap</h2>
+                    <span class="muted">Number of backtrack dead-ends per shift</span>
+                </div>
+                <div id="heatmapGrid" class="heatmap"><span class="muted">Run a calculation to see shift bottlenecks.</span></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SCHEDULES & LOGS -->
+        <section id="tab-results" class="tab-panel">
+            <div class="card">
+                <div class="row-between">
+                    <h2>Doctor Schedules</h2>
+                    <div class="toolbar">
+                        <select id="solutionSelect" onchange="renderSelectedSolution()"></select>
+                        <button onclick="exportCsv()">Export CSV</button>
+                    </div>
+                </div>
+                <div id="scheduleSummary" class="summary-bar"></div>
+                <div id="scheduleWrap"><span class="muted">No schedules generated yet.</span></div>
+            </div>
+
+            <div class="card">
+                <div class="row-between">
+                    <h2>Thread Audit Log</h2>
+                    <span id="logPath" class="muted"></span>
+                </div>
+                <pre id="logBox">Ready.</pre>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

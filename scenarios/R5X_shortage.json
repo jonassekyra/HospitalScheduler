@@ -1,0 +1,55 @@
+{
+  "name": "R5X - Staff Shortage",
+  "totalDays": 7,
+  "startDayOfWeek": 1,
+  "global": { "maxShiftsPerDay": 1 },
+  "defaultDayShift": { "requiredDoctors": 2 },
+  "defaultNightShift": { "requiredDoctors": 2 },
+  "doctors": [
+    {
+      "name": "Adam",
+      "unavailableWindows": [
+        {
+          "fromDay": 5,
+          "toDay": 5
+        }
+      ]
+    },
+    {
+      "name": "Barbora",
+      "unavailableWindows": [
+        {
+          "fromDay": 5,
+          "toDay": 5
+        }
+      ]
+    },
+    {
+      "name": "Cyril",
+      "unavailableWindows": [
+        {
+          "fromDay": 5,
+          "toDay": 5
+        }
+      ]
+    },
+    {
+      "name": "David",
+      "unavailableWindows": [
+        {
+          "fromDay": 5,
+          "toDay": 5
+        }
+      ]
+    },
+    { "name": "Eva" },
+    { "name": "Filip" }
+  ],
+  "pairRules": [],
+  "solver": {
+    "mode": "Limit",
+    "limitCount": 1,
+    "workerCount": 4,
+    "splitDepth": 2
+  }
+}

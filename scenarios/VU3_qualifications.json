@@ -1,0 +1,65 @@
+{
+  "name": "VU3 - Qualifications & Pair Rules",
+  "totalDays": 7,
+  "startDayOfWeek": 1,
+  "global": { "maxShiftsPerDay": 1 },
+  "defaultDayShift": {
+    "requiredDoctors": 2,
+    "requiredQualifications": { "Surgery": 1 }
+  },
+  "defaultNightShift": {
+    "requiredDoctors": 2,
+    "requiredQualifications": { "Surgery": 1 }
+  },
+  "doctors": [
+    {
+      "name": "Adam",
+      "qualifications": [ "Surgery" ]
+    },
+    {
+      "name": "Barbora",
+      "qualifications": [ "Surgery" ]
+    },
+    {
+      "name": "Cyril",
+      "qualifications": [ "Surgery" ]
+    },
+    { "name": "David" },
+    {
+      "name": "Eva",
+      "unavailableDaysOfWeek": [ 2, 4 ]
+    },
+    {
+      "name": "Filip",
+      "unavailableDaysOfWeek": [ 6, 7 ]
+    },
+    {
+      "name": "Gabriela",
+      "qualifications": [ "Surgery", "IntensiveCare" ],
+      "noConsecutiveNights": true
+    },
+    {
+      "name": "Hana",
+      "qualifications": [ "Anesthesiology" ],
+      "onlyDayShifts": true
+    }
+  ],
+  "pairRules": [
+    {
+      "type": "MustWorkWithAnyOf",
+      "primaryDoctor": "David",
+      "targetDoctors": [ "Adam", "Gabriela" ]
+    },
+    {
+      "type": "CannotWorkTogether",
+      "primaryDoctor": "Barbora",
+      "targetDoctors": [ "Cyril" ]
+    }
+  ],
+  "solver": {
+    "mode": "Limit",
+    "limitCount": 10,
+    "workerCount": 8,
+    "splitDepth": 2
+  }
+}

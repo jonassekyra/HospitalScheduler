@@ -424,3 +424,14 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Personal rules
+
+!/bin/
+!/bin/**
+src/**/bin/
+src/**/obj/
+test/**/bin/
+test/**/obj/
+
+logs/*.log

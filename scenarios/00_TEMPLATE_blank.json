@@ -1,0 +1,68 @@
+{
+  "name": "Custom Scenario",
+  "totalDays": 7,
+  "startDayOfWeek": 1,
+  "global": {
+    "maxShiftsPerDay": 1,
+    "noDayAfterNight": true,
+    "noConsecutiveNights": false,
+    "maxConsecutiveWorkDays": null
+  },
+  "defaultDayShift": {
+    "requiredDoctors": 1,
+    "requiredQualifications": {}
+  },
+  "defaultNightShift": {
+    "requiredDoctors": 1,
+    "requiredQualifications": {}
+  },
+  "weekendDayShift": null,
+  "weekendNightShift": null,
+  "shiftOverrides": [],
+  "doctors": [
+    {
+      "name": "Adam",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "minShiftsPerWeek": null,
+      "maxShiftsPerWeek": null,
+      "minDayShiftsPerWeek": null,
+      "minNightShiftsPerWeek": null,
+      "noDayAfterNight": false,
+      "noConsecutiveNights": false,
+      "maxConsecutiveWorkDays": null,
+      "onlyDayShifts": false,
+      "onlyNightShifts": false,
+      "unavailableDaysOfWeek": [],
+      "availableOverrideDays": [],
+      "unavailableWindows": [],
+      "preferredShift": null
+    },
+    {
+      "name": "Barbora",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "unavailableDaysOfWeek": [],
+      "unavailableWindows": []
+    },
+    {
+      "name": "Cyril",
+      "qualifications": [],
+      "minTotalShifts": 0,
+      "maxTotalShifts": null,
+      "unavailableDaysOfWeek": [],
+      "unavailableWindows": []
+    }
+  ],
+  "pairRules": [],
+  "solver": {
+    "mode": "Limit",
+    "limitCount": 10,
+    "timeoutSeconds": 30,
+    "workerCount": 8,
+    "splitDepth": 2,
+    "maxStoredSolutions": 200
+  }
+}

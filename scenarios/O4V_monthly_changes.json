@@ -1,0 +1,72 @@
+{
+  "name": "O4V - Monthly Changes",
+  "totalDays": 28,
+  "startDayOfWeek": 1,
+  "global": { "maxShiftsPerDay": 1 },
+  "defaultDayShift": { "requiredDoctors": 3 },
+  "defaultNightShift": { "requiredDoctors": 2 },
+  "weekendDayShift": { "requiredDoctors": 2 },
+  "weekendNightShift": { "requiredDoctors": 2 },
+  "doctors": [
+    {
+      "name": "Adam",
+      "unavailableWindows": [
+        {
+          "fromDay": 8,
+          "toDay": 14
+        }
+      ]
+    },
+    {
+      "name": "Barbora",
+      "unavailableDaysOfWeek": [ 1 ],
+      "availableOverrideDays": [ 22 ]
+    },
+    {
+      "name": "Cyril",
+      "unavailableWindows": [
+        {
+          "fromDay": 1,
+          "toDay": 14,
+          "shift": "Night"
+        }
+      ]
+    },
+    {
+      "name": "David",
+      "maxTotalShifts": 8
+    },
+    { "name": "Eva" },
+    { "name": "Filip" },
+    {
+      "name": "Gabriela",
+      "maxConsecutiveWorkDays": 3
+    },
+    {
+      "name": "Hana",
+      "minDayShiftsPerWeek": 1
+    },
+    {
+      "name": "Ivan",
+      "preferredShift": "Night"
+    },
+    {
+      "name": "Jana",
+      "preferredShift": "Day"
+    }
+  ],
+  "pairRules": [
+    {
+      "type": "CannotWorkTogether",
+      "primaryDoctor": "Eva",
+      "targetDoctors": [ "Filip" ],
+      "onlyOnWeekdays": true
+    }
+  ],
+  "solver": {
+    "mode": "Limit",
+    "limitCount": 1,
+    "workerCount": 8,
+    "splitDepth": 2
+  }
+}
